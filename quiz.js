@@ -15,20 +15,22 @@ const eye = (x, side, on) => `<g class="eye"><ellipse cx="${x}" cy="100" rx="25"
   ? `<circle cx="${x - side * 2}" cy="99" r="13" fill="#fff"/><g class="pupil"><circle cx="${x - side * 2}" cy="100" r="8" fill="#16241c"/><circle cx="${x - side * 2 + 3}" cy="96" r="2.600" fill="#fff"/></g>`
   : `<path d="M${x - side * 2 - 12} 99q12 10 24 0" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round"/>`}</g>`;
 const stalk = `<path d="M184 226 206 128" stroke="#3f9a55" stroke-width="15" stroke-linecap="round"/><path d="m189 204 13 3M197 169l13 3" stroke="#2a7440" stroke-width="4" stroke-linecap="round"/><path d="M205 134c-2-22 8-34 26-40 3 18-6 34-26 40ZM204 140c-20-6-30-18-30-36 18 3 30 16 30 36Z" fill="#6cc46b"/>`;
-const panda = (awake, prize) => `<svg viewBox="0 0 240 236" aria-hidden="true">
+const panda = (awake, prize, look = lookOf(S.bamboo)) => { const [coat, side, scarf] = coatOf(look); return `<svg viewBox="0 0 240 236" aria-hidden="true">
+  ${behind(look)}
   <circle cx="54" cy="42" r="27" fill="#16241c"/><circle cx="186" cy="42" r="27" fill="#16241c"/><circle cx="54" cy="44" r="12" fill="#3d5145"/><circle cx="186" cy="44" r="12" fill="#3d5145"/>
   <g clip-path="url(#body-clip)">
     <path d="M0 0h240v240H0z" fill="#fff"/><path d="M200 8c24 70 10 168-54 232h96V0Z" fill="#dfe9e2"/>
-    <path d="M0 158q120 34 240 0v82H0Z" fill="#16241c"/><path d="M196 164q24-2 44-8v84h-76q28-34 32-76Z" fill="#0b140f"/>
+    <path d="M0 158q120 34 240 0v82H0Z" fill="${coat}"/><path d="M196 164q24-2 44-8v84h-76q28-34 32-76Z" fill="${side}"/>
     <path d="M70 240c-4-36 14-60 50-60s54 24 50 60Z" fill="#fff"/>
-    <path d="M18 168q102 30 204 0v18q-102 30-204 0Z" fill="#d9272e"/>
+    <path d="M18 168q102 30 204 0v18q-102 30-204 0Z" fill="${scarf}"/>
   </g>
   <circle cx="120" cy="197" r="13" fill="#ffc91f" stroke="#a5161f" stroke-width="3"/><path d="M120 194v9" stroke="#a5161f" stroke-width="4" stroke-linecap="round"/>
   ${eye(80, 1, awake)}${eye(160, -1, awake)}
   <ellipse cx="50" cy="136" rx="13" ry="8" fill="#ffb3b0"/><ellipse cx="190" cy="136" rx="13" ry="8" fill="#ffb3b0"/>
   <ellipse cx="120" cy="122" rx="12" ry="8" fill="#16241c"/><path d="M120 130v6M104 137q8 10 16 0 8 10 16 0" fill="none" stroke="#16241c" stroke-width="4" stroke-linecap="round"/>
   <g class="prize${prize ? '' : ' off'}">${stalk}</g><ellipse cx="196" cy="188" rx="20" ry="16" fill="#16241c" transform="rotate(-24 196 188)"/>
-</svg>`;
+  ${headwear(look)}
+</svg>`; };
 function mood(el, cls) { el.classList.remove('ok', 'no'); void el.offsetWidth; if (cls) el.classList.add(cls); }
 const inkPath = s => s.length === 1 ? `M${s[0]}l.1 .1` : 'M' + s.map(p => p.map(n => n.toFixed(1)).join(' ')).join('L');
 function modelStrokes(ch, cls, animate, numbers) {
@@ -358,16 +360,19 @@ async function startHsk(lv, section, count, exam) {
 /* ---------- results ---------- */
 function finish() {
   Q.pct = Math.round(Q.right / Q.first * 100); Q.won = Q.pct >= 80 && Q.planned >= 5;
-  if (Q.won) S.bamboo++;
+  if (Q.won) { S.bamboo++; Q.grew = lookOf(S.bamboo) > lookOf(S.bamboo - 1); }
   if (Q.key) { const old = S.tests[Q.key]; S.tests[Q.key] = { best: Math.max(old?.best || 0, Q.pct), last: Q.pct, n: (old?.n || 0) + 1, t: Date.now() }; }
   save(); push(); renderResults(); show('results');
-  if (Q.won) { beep([523, 659, 784, 1046]); mood($('#endDaruma'), 'ok'); setTimeout(() => $('#endDaruma .prize.off')?.classList.remove('off'), 250); }
+  if (Q.won) { beep([523, 659, 784, 1046]); mood($('#endDaruma'), 'ok'); setTimeout(() => $('#endDaruma .prize.off')?.classList.remove('off'), 250);
+    // A new look: show the old one first, then change in front of the learner.
+    if (Q.grew) setTimeout(() => { if (screen !== 'results') return; const e = $('#endDaruma'); e.innerHTML = panda(true, true); e.classList.remove('ok'); void e.offsetWidth; e.classList.add('grew'); chime('streak'); }, 1100);
+  }
 }
 const tile = id => { const it = ITEMS[id], sound = it.type === 'sound'; return `<button type="button" data-open="${esc(id)}">${sound ? toneSvg(toneOf(it.n[0])) : `<span class="han${it.show.length > 5 ? ' line' : it.show.length > 2 ? ' word' : ''}" lang="zh-CN">${esc(it.show)}</span>`}${esc(it.ro)}${sound ? '' : `<br>${esc(it.en)}`}</button>`; };
 function renderResults() {
-  $('#endDaruma').innerHTML = panda(true, false);
-  $('#endTitle').textContent = Q.won ? 'You earned bamboo!' : Q.pct >= 80 ? 'It stuck!' : Q.pct >= 50 ? 'Almost there!' : 'Get up and try again!';
-  $('#endText').textContent = `${Q.name ? Q.name + ': ' : ''}${Q.right} of ${Q.first} right${Q.exam ? '' : ' on the first try'}, ${Q.pct}%. ` + (Q.won ? `You have ${S.bamboo} now.` : Q.planned >= 5 ? 'Reach 80% to win a stalk of bamboo.' : '');
+  $('#endDaruma').classList.remove('grew'); $('#endDaruma').innerHTML = panda(true, false, lookOf(S.bamboo - (Q.grew ? 1 : 0)));
+  $('#endTitle').textContent = Q.grew ? 'Your panda has a new look!' : Q.won ? 'You earned bamboo!' : Q.pct >= 80 ? 'It stuck!' : Q.pct >= 50 ? 'Almost there!' : 'Get up and try again!';
+  $('#endText').textContent = `${Q.name ? Q.name + ': ' : ''}${Q.right} of ${Q.first} right${Q.exam ? '' : ' on the first try'}, ${Q.pct}%. ` + (Q.won ? Q.grew ? `${S.bamboo.toLocaleString('en')} bamboo, so it got ${lookName(lookOf(S.bamboo))}. Next look at ${nextLook(S.bamboo).toLocaleString('en')}.` : `You have ${S.bamboo} now. Your panda changes at ${nextLook(S.bamboo).toLocaleString('en')}.` : Q.planned >= 5 ? 'Reach 80% to win a stalk of bamboo.' : '');
   const wrong = Q.cards.filter(c => c.ok === false && !c.again);
   $('#endMissed').innerHTML = !wrong.length ? '' : Q.kind === 'hsk'
     ? `<h3>Review these</h3>${wrong.map(({ q, given }) => `<div class="review"><p lang="zh-CN" class="han">${esc(q.t === 'L' ? q.q : q.q.replace('＿', '＿＿'))}</p><p><b>${esc(q.o[0])}</b>${given ? `, you chose ${esc(given)}` : ''}</p><p>${esc(q.x)}</p>${q.t === 'L' ? `<p lang="zh-CN">${esc(q.s.replace(/([AB]):/g, " $1: "))}</p>` : ''}${sayBtn(q.a, q.s?.replace(/[AB]:/g, '') || q.zh || q.q)}</div>`).join('')}`

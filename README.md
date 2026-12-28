@@ -24,6 +24,7 @@ Progress is kept in the browser. At the bottom of Practice, under Saved progress
 |---|---|
 | `core.js` | pinyin, data loading, saved progress, sound |
 | `quiz.js` | rounds, handwriting pad, HSK questions, results |
+| `looks.js` | how the panda changes at 10, 50, 100, 200, 500, 700, 1,000 and every next 1,000 |
 | `speak.js` | listening, checking what was said, and the microphone check |
 | `app.js` | the Practice, Learn and Test screens, and character lessons |
 | `recognizer.js` | checks handwriting against the model strokes |
