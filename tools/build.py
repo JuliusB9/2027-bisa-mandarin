@@ -232,7 +232,7 @@ def build():
     for k in data: # an explanation in Chinese ends with a Chinese full stop
         if k[:3]=='hsk':
             for q in data[k]: q['x']=re.sub(r'(?<=[一-鿿])\.$','。',q['x'])
-    ue=lambda o:re.sub(r'\b([ln])v(e?[1-5])\b',r'\1ü\2',o) if isinstance(o,str) else [ue(x) for x in o] if isinstance(o,list) else o if isinstance(o,collections.Counter) else {k:ue(v) for k,v in o.items()} if isinstance(o,dict) else o
+    ue=lambda o:re.sub(r'\b([ln])v(e?[1-5])\b',r'\1ü\2',o) if isinstance(o,str) else o if isinstance(o,list) and o[:1]==['CLIP'] else [ue(x) for x in o] if isinstance(o,list) else o if isinstance(o,collections.Counter) else {k:ue(v) for k,v in o.items()} if isinstance(o,dict) else o
     return ue(data),ue(ix)
 if __name__=='__main__':
     data,ix=build(); step=(sys.argv+[''])[1]
