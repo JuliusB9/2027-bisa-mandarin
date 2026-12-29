@@ -129,14 +129,29 @@ const zhHtml = (text, cls = 'big') => `<div class="han ${cls}${text.length > 6 ?
 
 function renderCard() {
   const c = card(), ask = Q.phase === 'ask';
-  $('#quiz').classList.toggle('writing', Q.mode === 'write'); $('#quiz').classList.toggle('reading', Q.kind === 'hsk'); $('#quiz').classList.toggle('saying', Q.mode === 'speak');
+  $('#quiz').classList.toggle('writing', Q.mode === 'write'); $('#quiz').classList.toggle('reading', Q.kind === 'hsk'); $('#quiz').classList.toggle('low', ask && c.q?.t === 'E'); $('#quiz').classList.toggle('saying', Q.mode === 'speak');
   $('#barFill').style.width = Q.i / Q.cards.length * 100 + '%';
+  if (ask) stopClock();
   $('#counter').textContent = `${Q.i + 1}/${Q.cards.length}`;
   $('#combo').hidden = Q.exam || Q.combo < 3; $('#combo').textContent = `${Q.combo} in a row`;
   if (ask) { $('#quizDaruma').innerHTML = panda(true, false); mood($('#quizDaruma')); }
   $('#card').innerHTML = (!ask && c.cheer ? cheerHtml(c.cheer) : '') + (Q.kind === 'hsk' ? hskHtml(c, ask) : cardHtml(c, ask));
   renderAnswers();
-  if (ask && !c.played && (Q.mode === 'listen' || (Q.mode === 'type' && ITEMS[c.id]?.type === 'sound') || c.q?.t === 'L')) { c.played = true; Q.kind === 'hsk' ? play(c.q.a, c.q.s) : sayItem(ITEMS[c.id]); }
+  if (ask && !c.played && (Q.mode === 'listen' || (Q.mode === 'type' && ITEMS[c.id]?.type === 'sound') || c.q?.t === 'L')) { c.played = true; const p = Q.kind === 'hsk' ? play(c.q.a, c.q.s) : sayItem(ITEMS[c.id]);
+    if (Q.boss) Promise.race([p, new Promise(r => setTimeout(r, 8000))]).then(() => startClock(c, SECONDS.L + c.q.a[2])); }
+  else if (ask && Q.boss) startClock(c, SECONDS[c.q.t]);
+}
+// The Nightmare test gives every question its own time. Running out counts as a wrong answer.
+let clockTimer = 0;
+function stopClock() { clearInterval(clockTimer); $('#clock').hidden = true; }
+function startClock(c, secs) {
+  stopClock(); if (screen !== 'quiz' || !Q || card() !== c || Q.phase !== 'ask') return;
+  const end = Date.now() + secs * 1000, tick = () => {
+    if (screen !== 'quiz' || !Q || card() !== c || Q.phase !== 'ask') return stopClock();
+    const left = Math.max(0, Math.ceil((end - Date.now()) / 1000)); $('#clock').textContent = `${left}s`; $('#clock').classList.toggle('low', left <= 5);
+    if (!left) { stopClock(); settle(false, 'Time is up', '', ''); }
+  };
+  $('#clock').hidden = false; tick(); clockTimer = setInterval(tick, 200);
 }
 const cheerHtml = x => `<div class="cheer"><b class="han" lang="zh-CN">${esc(x.show)}</b><span>${esc(x.ro)}</span><em>${esc(x.en)}</em></div>`;
 const NAME = { char: 'character', word: 'word', phrase: 'sentence' };
@@ -165,11 +180,11 @@ function cardHtml(c, ask) {
 }
 // The shape of each tone, as your voice moves.
 const toneSvg = t => `<svg class="tone" viewBox="0 0 40 40" aria-hidden="true"><path d="${['M20 30l.1 .1', 'M6 9H34', 'M6 30 34 8', 'M6 18Q16 42 34 12', 'M6 8 34 34'][t % 5]}"/></svg>`;
-const choices = (list, ask) => `<div class="choices${list.some(o => o.text.length > 22) ? ' one' : ''}">${list.map((o, i) => `<button type="button" id="opt${i}" class="${ask ? '' : o.right ? 'right' : o.picked ? 'wrong' : ''}" data-pick="${i}" ${ask ? '' : 'disabled'}>${o.zh ? `<span class="han${o.text.length > 5 ? ' line' : o.text.length > 2 ? ' word' : ''}" lang="zh-CN">${esc(o.text)}</span>` : esc(o.text)}</button>`).join('')}</div>`;
+const choices = (list, ask, one) => `<div class="choices${one || list.some(o => o.text.length > 22) ? ' one' : ''}">${list.map((o, i) => `<button type="button" id="opt${i}" class="${ask ? '' : o.right ? 'right' : o.picked ? 'wrong' : ''}" data-pick="${i}" ${ask ? '' : 'disabled'}>${o.zh ? `<span class="han${o.text.length > 5 ? ' line' : o.text.length > 2 ? ' word' : ''}" lang="zh-CN">${esc(o.text)}</span>` : esc(o.text)}</button>`).join('')}</div>`;
 function renderAnswers() {
   const c = card(), ask = Q.phase === 'ask', it = ITEMS[c.id];
   let h = '';
-  if (Q.kind === 'hsk') h = choices(c.opts.map(o => ({ text: o, right: o === c.q.o[0], picked: o === c.picked, zh: hasHan(o) })), ask);
+  if (Q.kind === 'hsk') h = choices(c.opts.map(o => ({ text: o, right: o === c.q.o[0], picked: o === c.picked, zh: hasHan(o) })), ask, c.q.t === 'E');
   else if (c.opts) h = choices(c.opts.map(x => ({ text: face(x, c.dir), right: x === c.id, picked: x === c.picked, zh: c.dir === 'rev' })), ask);
   else if (Q.mode === 'type') h = ask ? `<form class="type" id="typeForm"><input id="typed" aria-label="Pinyin" placeholder="${it.type === 'sound' ? 'like: ma3 or mǎ' : 'like: ni3 hao3'}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" value="${esc(c.typed || '')}"><button class="btn">Check</button></form><div class="after"><button type="button" class="link" data-do="skip">${Q.exam ? 'Skip' : "I don't know, show me"}</button></div>` : '';
   else if (Q.mode === 'speak') h = ask ? speakHtml(c) : '';
@@ -195,7 +210,7 @@ function settle(ok, verdict, note = '', given = '') {
   // The chime, then the answer, then any praise, each after the one before.
   const here = () => Q && card() === c && Q.phase !== 'ask', clip = c.q?.t === 'R' ? null : c.q ? c.q.a : it.a;
   let wait = c.cheer ? 700 : 480; clearTimeout(cheerTimer);
-  if (S.set.sound && clip) { setTimeout(() => { if (here()) Q.kind === 'hsk' ? play(c.q.a, c.q.s || c.q.q) : sayItem(it); }, wait); wait += clip[2] * 1000 + 350; }
+  if (S.set.sound && clip) { setTimeout(() => { if (here()) Q.kind === 'hsk' ? play(c.q.a, c.q.s || c.q.zh || c.q.q) : sayItem(it); }, wait); wait += clip[2] * 1000 + 350; }
   if (S.set.sound && c.cheer) { cheerTimer = setTimeout(() => { if (here()) play(c.cheer.a, c.cheer.show, PRAISE); }, wait); wait += c.cheer.a[2] * 1000; }
   $('#live').textContent = `${verdict}. ${it ? it.ro : c.q.o[0]}${c.cheer ? `. ${c.cheer.n} in a row. ${c.cheer.en}` : ''}`;
   if (ok && !long && Q.mode !== 'write') autoNext = setTimeout(next, S.set.sound ? wait + (c.cheer ? 1200 : 500) : c.cheer ? 2800 : 1000);
@@ -255,7 +270,7 @@ $('#quiz').addEventListener('click', e => {
   const c = card();
   ({
     next, skip: () => submitTyped(true), accept: () => overrule(true), reject: () => overrule(false),
-    hear: () => Q.kind === 'hsk' ? play(c.q.a, c.q.s) : sayItem(ITEMS[c.id]),
+    hear: () => Q.kind === 'hsk' ? (Q.boss && (b.disabled = c.replayed = true), play(c.q.a, c.q.s)) : sayItem(ITEMS[c.id]),
     undo: () => { c.slots[c.at].pop(); renderAnswers(); }, trace: () => { c.trace = !c.trace; c.traced = true; renderAnswers(); },
     slot: () => { c.at = +b.dataset.i; renderAnswers(); }, check: checkDrawing,
     mic: () => mic ? mic.finish() : startMic(), retry: () => { c.byHand = false; micWhy = ''; startMic(); }, keyboard: () => { c.byHand = !c.byHand; stopMic(); renderAnswers(); $('#heard')?.focus(); }, miccheck: openMicCheck,
@@ -324,12 +339,15 @@ function checkDrawing() {
 }
 
 /* ---------- HSK questions ---------- */
-const SECTION = { V: 'Vocabulary', K: 'Words', G: 'Grammar', R: 'Reading', L: 'Listening' };
+const SECTION = { V: 'Vocabulary', K: 'Words', G: 'Grammar', R: 'Reading', L: 'Listening', O: 'Sentence order', E: 'Find the mistake', boss: 'Nightmare test' };
+const SECONDS = { K: 10, G: 15, V: 12, O: 40, E: 35, R: 45, L: 12 }; // time for each question in the Nightmare test; listening starts when the clip ends
 function hskHtml(c, ask) {
-  const q = c.q, task = { V: 'Choose the word that fits', G: 'Choose what fits in the gap', R: 'Read, then answer', L: 'Listen, then answer', reading: 'How do you say this?', spelling: 'How is this written?', meaning: 'What does it mean?' }[q.k || q.t];
-  const line = `<p class="qline"${hasHan(q.q) ? ' lang="zh-CN"' : ''}>${esc(q.q)}</p>`;
+  const q = c.q, task = { V: 'Choose the word that fits', G: 'Choose what fits in the gap', R: 'Read, then answer', L: 'Listen, then answer', O: 'Put the sentence in order', E: 'Which sentence is wrong?', reading: 'How do you say this?', spelling: 'How is this written?', meaning: 'What does it mean?' }[q.k || q.t];
+  const line = !q.q ? '' : `<p class="qline"${hasHan(q.q) ? ' lang="zh-CN"' : ''}>${esc(q.q)}</p>`;
   let h = `<p class="ask task">${task}</p>`;
-  if (q.t === 'L') h += `<button type="button" class="ear" data-do="hear" aria-label="Play again">${ICON('sound')}</button>${line}`;
+  if (q.t === 'L') h += `<button type="button" class="ear" data-do="hear" aria-label="Play again" ${ask && Q.boss && c.replayed ? 'disabled' : ''}>${ICON('sound')}</button>${line}`;
+  else if (q.t === 'O') h += `<ol class="parts" lang="zh-CN">${(ask ? q.p.map((x, i) => 'ABCD'[i]) : q.o[0].split(' ')).map(k => `<li><b>${k}</b><span>${esc(q.p['ABCD'.indexOf(k)])}</span></li>`).join('')}</ol>`;
+  else if (q.t === 'E') h += ask ? '' : `<p class="ask">Say it like this</p><p class="sentence" lang="zh-CN"><mark>${esc(q.zh)}</mark></p>`;
   else if (q.t === 'R') h += `<p class="passage" lang="zh-CN">${esc(q.s)}</p>${line}`;
   else if (q.t === 'K') h += q.k === 'spelling' ? `<div class="latin">${esc(q.q)}</div>` : zhHtml(q.q);
   else h += `<p class="sentence" lang="zh-CN">${esc(q.q).replace('＿', ask ? '<i class="gap"></i>' : `<mark>${esc(q.o[0])}</mark>`)}</p>`;
@@ -337,23 +355,31 @@ function hskHtml(c, ask) {
     (q.py ? `<details><summary>Show the pinyin</summary><p class="lines">${esc(q.py)}</p></details>` : '') + sayBtn(q.a, q.s?.replace(/[AB]:/g, '') || q.zh || q.q.replace('＿', q.o[0]));
   return h;
 }
+// Level 4 words that are too close in meaning to stand next to each other as right and wrong answers.
+const NEAR = '赶紧 赶快 赶|适合 符合 合格|感情 心情 感受 感动 感人 爱情 友情 感|看法 想法 说法 做法|美丽 美好 美|正确 准确 准|仔细 详细 细心 细|职业 专业|获得 取得 赢得 取 获取|使用 用于 作用 用来 费用|观看 参观 查看|实际 实在 确实 实际上 诚实|停止 暂停 停|祝 祝贺 庆祝|基本 基础 基本上|目标 目的 目的地|增加 增长 加上 加强|平常 日常 正常|降低 下降 降落 降 降价|作者 作家|减少 缺少 少数 少量 减轻 少见|人生 一生 生命 产生 生|不仅 不光 仅 仅仅 不过 就是|不管 不论 无论 尽管|而 然而|成功 成为 养成|整理 管理 办理 修理|今后 从此 之后|推迟 迟|提出 提到 提供 提|假日 节假日 假 暑假 寒假|费 费用 收费|互相 相互 相同 共同|重视 严重 重点 尊重|快速 赶快 加快 高速|受不了 难受|小吃 美食 食品 食物 零食|出行 旅行 外出 出差|数量 数 数字 量 人数 分数|任务 责任|进入 加入 入|对方 对面 面对|打工 工人|各位 各|转 转机|心 内心|公路 道路 街道 道 高速|此外 另外 外|全部 全都 部 部分|结果 效果|看法 意见 主意|成为 作为|友好 美好|原来 本来|辛苦 苦|烦 烦恼 麻烦|脾气 性格|报名 报考|其中 从中 之中|查找 调查 查看|当时 暂时 时间表'.split('|').map(g => g.split(' '));
 // Word questions are made from the level's vocabulary list, with the closest-looking wrong answers.
-function wordQuestion(w, list) {
+function wordQuestion(w, list, hard) {
   const k = shuffle(['reading', 'spelling', 'meaning'])[0], f = { reading: x => x.ro, spelling: x => x.show, meaning: x => x.en }[k], want = f(w);
-  const sound = bases(w.n), near = x => k === 'spelling' ? distance(x.show, w.show) - ([...w.show].some(c => x.show.includes(c)) ? 2 : 0) : distance(bases(x.n), sound) + Math.abs(x.n.length - w.n.length);
+  const sound = bases(w.n), near = x => k === 'spelling' ? distance(x.show, w.show) - ([...w.show].some(c => x.show.includes(c)) ? hard ? 6 : 2 : 0) : distance(bases(x.n), sound) + Math.abs(x.n.length - w.n.length);
   const seen = new Set([want]), wrong = [], twin = k === 'reading' && toneTwin(w);
   if (twin) { wrong.push(twin.slice(1)); seen.add(twin.slice(1)); }
-  const sorted = shuffle(list).slice(0, 700).filter(x => x !== w && x.show !== w.show && (k !== 'spelling' || x.ro !== w.ro)).map(x => [k === 'meaning' ? 0 : near(x), x]).sort((a, b) => a[0] - b[0]);
-  for (const [, x] of sorted) { const v = f(x); if (!seen.has(v)) { seen.add(v); wrong.push(v); if (wrong.length > 2) break; } }
+  // Hard: every reading is off by just one tone, and meanings taken from words that share a character.
+  for (let i = 0; hard && twin && i < 12 && wrong.length < 3; i++) { const t = toneTwin(w).slice(1); if (!seen.has(t)) { seen.add(t); wrong.push(t); } }
+  const gist = x => x.en.toLowerCase().match(/[a-z]{3,}/g) || [], mine = gist(w), kin = x => hard && [...w.show].some(c => x.show.includes(c)) && !gist(x).some(g => mine.some(m => m.slice(0, 5) === g.slice(0, 5)));
+  const twins = x => hard && (NEAR.some(g => g.includes(w.show) && g.includes(x.show)) || (k === 'meaning' && (x.show.includes(w.show) || w.show.includes(x.show))));
+  if (wrong.length < 3) for (const [, x] of shuffle(list).slice(0, hard ? 9999 : 700).filter(x => x !== w && !twins(x) && x.show !== w.show && (k !== 'spelling' || x.ro !== w.ro)).map(x => [k === 'meaning' ? (kin(x) ? 0 : 1) : near(x), x]).sort((a, b) => a[0] - b[0])) { const v = f(x); if (!seen.has(v)) { seen.add(v); wrong.push(v); if (wrong.length > 2) break; } }
   return { t: 'K', k, id: w.id, q: k === 'spelling' ? w.ro : w.show, zh: w.show, o: [want, ...wrong], x: `${w.show} (${w.ro}): ${w.en}`, a: w.a };
 }
+const hskKey = (lv, section) => `hsk${lv}${lv === '4' ? 'x' : ''}-${section}`; // level 4 has new, harder questions, so its scores start again
 const packOf = lv => lv === '7-9' ? 'words-7' : `words-${lv}`;
 async function startHsk(lv, section, count, exam) {
+  const hard = lv === '4', boss = section === 'boss';
   const [qs] = await need([`hsk-${lv}`, packOf(lv)]);
   const list = INDEX.word.filter(s => s.pack === packOf(lv)).flatMap(s => SETS[s.id].ids).map(id => ITEMS[id]);
-  const words = n => drawCards(list.map(w => w.id), n).map(id => wordQuestion(ITEMS[id], list)), from = (t, n) => shuffle(qs.filter(q => t.includes(q.t))).slice(0, n);
-  const picked = section === 'mini' ? [...words(8), ...from('V', 4), ...from('G', 5), ...from('R', 2), ...from('L', 3)] : section === 'K' ? words(count) : from(section, count);
-  Q = { kind: 'hsk', exam, mode: 'hsk', name: `HSK ${lv} ${section === 'mini' ? 'mini test' : SECTION[section].toLowerCase()}`, key: `hsk${lv}-${section}`, base: { lv, section, count, exam }, packs: [], cards: picked.map(q => ({ q, id: q.id, opts: shuffle(q.o) })), ids: [] };
+  const words = n => drawCards(list.map(w => w.id), n).map(id => wordQuestion(ITEMS[id], list, hard)), from = (t, n) => shuffle(qs.filter(q => t.includes(q.t))).slice(0, n);
+  const picked = boss ? shuffle([...words(6), ...from('V', 5), ...from('G', 5), ...from('O', 4), ...from('E', 4), ...from('R', 3), ...from('L', 3)])
+    : section === 'mini' && hard ? [...words(5), ...from('V', 4), ...from('G', 5), ...from('O', 2), ...from('E', 2), ...from('R', 2), ...from('L', 2)] : section === 'mini' ? [...words(8), ...from('V', 4), ...from('G', 5), ...from('R', 2), ...from('L', 3)] : section === 'K' ? words(count) : from(section, count);
+  Q = { kind: 'hsk', exam, boss, mode: 'hsk', name: `HSK ${lv} ${section === 'mini' ? 'mini test' : SECTION[section].toLowerCase()}`, key: hskKey(lv, section), base: { lv, section, count, exam }, packs: [], cards: picked.map(q => ({ q, id: q.id, opts: shuffle(q.o) })), ids: [] };
   beginRound();
 }
 
@@ -375,7 +401,7 @@ function renderResults() {
   $('#endText').textContent = `${Q.name ? Q.name + ': ' : ''}${Q.right} of ${Q.first} right${Q.exam ? '' : ' on the first try'}, ${Q.pct}%. ` + (Q.won ? Q.grew ? `${S.bamboo.toLocaleString('en')} bamboo, so it got ${lookName(lookOf(S.bamboo))}. Next look at ${nextLook(S.bamboo).toLocaleString('en')}.` : `You have ${S.bamboo} now. Your panda changes at ${nextLook(S.bamboo).toLocaleString('en')}.` : Q.planned >= 5 ? 'Reach 80% to win a stalk of bamboo.' : '');
   const wrong = Q.cards.filter(c => c.ok === false && !c.again);
   $('#endMissed').innerHTML = !wrong.length ? '' : Q.kind === 'hsk'
-    ? `<h3>Review these</h3>${wrong.map(({ q, given }) => `<div class="review"><p lang="zh-CN" class="han">${esc(q.t === 'L' ? q.q : q.q.replace('＿', '＿＿'))}</p><p><b>${esc(q.o[0])}</b>${given ? `, you chose ${esc(given)}` : ''}</p><p>${esc(q.x)}</p>${q.t === 'L' ? `<p lang="zh-CN">${esc(q.s.replace(/([AB]):/g, " $1: "))}</p>` : ''}${sayBtn(q.a, q.s?.replace(/[AB]:/g, '') || q.zh || q.q)}</div>`).join('')}`
+    ? `<h3>Review these</h3>${wrong.map(({ q, given }) => `<div class="review"><p lang="zh-CN" class="han">${esc(q.t === 'O' ? q.p.map((x, i) => `${'ABCD'[i]} ${x}`).join('  ') : q.t === 'E' ? `✕ ${q.o[0]}` : q.q.replace('＿', '＿＿'))}</p>${q.t === 'E' ? `<p lang="zh-CN" class="han">○ ${esc(q.zh)}</p>` : `<p><b>${esc(q.o[0])}</b></p>`}<p>${given ? `You chose ${esc(given)}` : 'No answer in time'}</p>${q.t === 'R' ? `<p lang="zh-CN">${esc(q.s)}</p>` : q.t === 'O' ? `<p lang="zh-CN">${esc(q.zh)}</p>` : ''}<p>${esc(q.x)}</p>${q.t === 'L' ? `<p lang="zh-CN">${esc(q.s.replace(/([AB]):/g, " $1: "))}</p>` : ''}${sayBtn(q.a, q.s?.replace(/[AB]:/g, '') || q.zh || q.q)}</div>`).join('')}`
     : `<h3>Practise these again</h3><div class="missed">${Q.missed.map(tile).join('')}</div>`;
   $('#endActions').innerHTML = (Q.missed.length && Q.kind === 'cards' ? '<button type="button" class="btn go" data-go="missed"><b>Practise the missed ones</b></button>' : '') +
     `<button type="button" class="btn ${Q.missed.length && Q.kind === 'cards' ? '' : 'go'}" data-go="again">${Q.missed.length && Q.kind === 'cards' ? 'New round' : '<b>New round</b>'}</button><button type="button" class="btn" data-go="home">Back</button>`;

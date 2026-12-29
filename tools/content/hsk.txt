@@ -83,30 +83,128 @@ L|A:这个行李箱太重了，你帮我一下。B:你带了什么？A:都是给
 L|A:周末去爬山怎么样？B:天气预报说周末有雨，我们去看展览吧。|他们周末可能做什么？|看展览;爬山;在家休息;去游泳|Rain is forecast, so B suggests 看展览, an exhibition.
 L|A:经理，会议改到什么时候了？B:改到星期四下午三点，还是在三楼会议室。|会议什么时候开？|星期四下午三点;星期三下午四点;星期四上午三点;星期三上午|改到星期四下午三点.
 # 4
-G|＿天气不好，比赛还是按时举行了。|尽管;不但;只要;因此|尽管...还是... means "even though..., still...".
-G|他不仅会说汉语，＿会说日语。|而且;但是;然而;否则|不仅...而且... means "not only..., but also...".
-G|你最好早点儿出发，＿会迟到的。|否则;因此;不过;于是|否则 means "otherwise".
-G|无论多忙，他＿坚持锻炼。|都;才;就;但|无论...都... means "no matter how...".
-G|既然你已经决定了，我＿支持你。|就;才;却;还|既然...就... means "since..., then...".
-G|＿天气原因，航班被取消了。|由于;尽管;即使;无论|由于 gives the cause: because of the weather.
-G|这件事由他＿。|负责;同意;愿意;成功|由 + person + verb says who is responsible for doing it.
-G|这家店的菜＿好吃，还很便宜。|不仅;尽管;即使;由于|不仅...还... means "not only..., also...".
-G|即使失败了，＿不要放弃。|也;才;却;所以|即使...也... means "even if..., still...".
-G|他连一口饭＿没吃就走了。|都;才;就;还|连...都... stresses an extreme case: not even one bite.
-G|我差＿忘了今天是你的生日。|点儿;一些;很多;得多|差点儿 means "almost".
-V|这个计划需要经理的＿。|同意;温度;皮肤;味道|同意 is agreement, approval.
-V|他说话很＿，大家都喜欢听。|幽默;严重;湿润;免费|幽默 is humorous.
-V|请大家＿安静，考试马上开始。|保持;保护;减少;扔掉|保持安静 is to keep quiet.
-V|我把密码忘了，需要重新＿一个。|申请;翻译;打折;赢|申请 is to apply for.
-V|这次活动的＿非常好。|效果;脾气;地址;胳膊|效果 is the effect or result.
-R|很多人习惯边吃饭边看手机。医生提醒，这样不但影响消化，而且容易吃得过多。吃饭时最好放下手机，慢慢享受食物的味道。|医生建议吃饭时怎么做？|放下手机;吃得快一点儿;少吃蔬菜;多看新闻|吃饭时最好放下手机.
-R|小张大学毕业后没有马上找工作，而是花了一年时间到各地旅行。他说，这段经历让他更清楚自己想要什么样的生活。|小张毕业后做了什么？|旅行;读研究生;开公司;找工作|花了一年时间到各地旅行.
-R|本店为感谢新老顾客，本月所有衣服打八折，买满五百元还可以免费办理会员卡。活动到三十一号结束。|怎样可以免费办会员卡？|买满五百元;买一件衣服;三十一号以后来;介绍新顾客|买满五百元还可以免费办理会员卡.
-R|真正的朋友不一定天天联系，但是当你遇到困难时，他会第一时间出现在你身边。|这段话主要说什么？|什么是真正的朋友;怎样联系朋友;怎样交新朋友;朋友很难找|The passage describes what a true friend is.
-L|A:这份材料你打印了吗？B:打印机坏了，正在修，下午应该能用。|材料为什么还没打印？|打印机坏了;没有纸了;他忘了;材料没写完|打印机坏了，正在修.
-L|A:你怎么突然想换工作？B:现在的工作收入不错，可是经常出差，没时间陪孩子。|他为什么想换工作？|没时间陪孩子;收入太低;离家太远;不喜欢同事|经常出差，没时间陪孩子.
-L|A:飞机要推迟两个小时起飞，怎么办？B:别着急，我们先去吃点儿东西吧。|他们最可能在哪儿？|机场;医院;学校;饭店|The flight is delayed, so they are at the airport.
-L|A:听说你参加了普通话比赛，结果怎么样？B:得了第二名，我自己都没想到。|他得了第几名？|第二名;第一名;第三名;最后一名|得了第二名.
+G|你＿早点儿告诉我，我就不会白跑一趟了。|要是;既然;即使;尽管|It didn't happen, so it needs "if": 要是...就.... 既然 is only for facts, and 即使 needs 也.
+G|他汉语说得＿好，也不可能一个错误都没有。|再;更;太;最|再 + adjective + 也 means "no matter how...". 更, 太 and 最 can't pair with 也 this way.
+G|＿是你啊，我还以为是小王呢！|原来;本来;从来;后来|原来 is for finding out the truth. 本来 means "at first, originally" and shows no surprise.
+G|我们＿打算坐火车，因为没买到票，只好改坐飞机。|本来;从来;往往;将来|本来 marks a first plan that changed. 从来 means "always, ever".
+G|他＿来中国三个月，就能跟当地人聊天了。|刚;刚才;曾经;从来|刚 + verb + time means "only just". 刚才 is a point in time, "a moment ago", and can't go with 三个月.
+G|这部电影我以前看过，昨天＿看了一遍。|又;再;却;更|又 is for a repeat that already happened. 再 is for one still to come.
+G|说好八点集合，他九点＿到，大家都等急了。|才;就;都;再|才 says it was later than expected. 就 would mean he was early.
+G|这么难的题，他五分钟＿做完了。|就;才;再;还|就 says it was fast. 才 means slow, and it does not take 了 here.
+G|他激动得一句话也说不＿。|出来;起来;过来;过去|说不出来: the words won't come out. 说不过去 means "that can't be excused".
+G|这个办法听＿不错，可是做起来并不容易。|起来;出来;下来;过来|听起来 means "it sounds...". 听出来 means recognising something by ear.
+G|虽然训练很累，但他还是坚持＿了。|下来;起来;出来;上去|Verb + 下来 means carrying on until now. 坚持 does not take 起来 or 出来.
+G|经过大夫们的努力，他终于醒＿了。|过来;起来;下来;出来|过来 is a return to the normal state: 醒过来, come round.
+G|真不好意思，您的名字我一时想不＿了。|起来;下来;过来;上去|想不起来: you knew it but can't recall it.
+G|行李太多了，我一个人拿不＿。|了;着;过;到|Verb + 不了 (liǎo) means "can't manage it". 拿不到 means "can't get hold of it".
+G|＿这次考试的时间，学校会另外通知。|关于;对;由于;按照|关于 can open a sentence to name the topic: "about...". 对 can't introduce the topic of a notice.
+G|今天的会议＿张教授主持。|由;被;把;从|由 names the person in charge. 被 would make 张教授 act on the meeting, but 主持 is his job, not something that happened to it.
+G|＿不打扰别人，他把手机的声音关了。|为了;因为;由于;除了|为了 gives an aim. 因为 and 由于 give a cause.
+G|＿你怎么解释，她都不会相信的。|不管;尽管;即使;既然|不管 needs a question word or a choice (怎么) and then 都. 尽管 and 即使 can't take 怎么.
+G|＿明天下雨，我们也要按计划出发。|即使;不管;既然;除非|即使...也...: "even if". 不管 would need a choice, like 不管下不下雨.
+G|＿你亲自去请他，否则他是不会来的。|除非;只要;既然;即使|除非..., 否则...: "unless you..., he won't". 只要 pairs with 就.
+G|＿他不愿意说，我们就别问了。|既然;尽管;不管;即使|既然...就...: "since he doesn't want to, then...". The other three never pair with 就.
+G|＿通过这次考试，你就可以毕业了。|只要;只有;除非;不管|只要 pairs with 就, 只有 pairs with 才. The 就 later in the sentence decides it.
+G|他不是不想帮你，＿真的没有时间。|而是;还是;或是;于是|不是 A, 而是 B: "it's not that..., but that...".
+G|这个月天气特别差，每天不是刮风，＿下雨。|就是;而是;还是;可是|不是 A 就是 B: "either A or B". 而是 would say it never blew, only rained, which doesn't fit 每天 and 特别差.
+G|今年报名的人数是去年的三倍，也就是说，比去年多了＿。|两倍;三倍;一倍;一半|Three times as many is only two times MORE. 是...的三倍 = 比...多两倍.
+G|春节＿，火车票特别难买。|前后;左右;上下;里外|前后 is "around" a festival or event. 左右 follows a number: 十点左右.
+G|路太滑了，我差点儿没摔倒。说话人最后＿。|没摔倒;摔倒了;摔倒了两次;受伤了|For something you don't want, 差点儿 and 差点儿没 mean the same: it nearly happened, but didn't.
+G|路上堵车，我差点儿没赶上飞机。说话人最后＿。|赶上了;没赶上;没去机场;改坐了火车|For something you do want, 差点儿没 means "nearly didn't, but did".
+G|这张票我好容易才买到。也就是说，买这张票＿。|很不容易;非常容易;不太难;没花时间|好容易才 and 好不容易才 both mean "with great difficulty".
+G|这么重要的会，你非去不可。也就是说，你＿。|必须去;不可以去;不用去;可以不去|非...不可 is a double negative: "not going is not possible".
+G|这双鞋＿大，有没有小一号的？|有点儿;一点儿;一些;差点儿|有点儿 goes before an adjective for something unwelcome. 一点儿 goes after it: 大一点儿.
+G|除了小王，我们班的同学＿去过长城，就他一个人没去过。|都;也;还;才|除了...都... leaves 小王 out. 除了...也... or 还 would count him in, but he has never been.
+G|我给他发了三封邮件，他＿一直没回。|却;但是;不过;然而|却 is an adverb and goes after the subject. 但是, 不过 and 然而 go before it.
+G|你＿去不去？大家都在等你呢。|到底;终于;最后;总算|到底 presses for an answer in a question. 终于 and 总算 are for results that have happened.
+G|＿你不知道今天放假吗？|难道;究竟;到底;居然|难道 goes with 吗. 究竟 and 到底 can't be used in a 吗 question.
+G|＿经济的发展，人们的生活水平越来越高。|随着;按照;根据;关于|随着 means "along with" a change. 按照 and 根据 need a rule or facts to follow.
+G|昨天没联系上你，我＿你今天不来了，所以没给你留座位。|以为;认为;希望;建议|以为 is for a belief that turned out wrong. 认为 is for a real opinion.
+V|顾客对我们的服务非常＿。|满意;满足;愉快;高兴|对...满意 is the set pattern for service. 满足 is about needs being met.
+V|听完老人的这段＿，大家都很感动。|经历;经验;能力;条件|经历 is what someone lived through, counted with 段. 经验 is the skill gained from it.
+V|王老师对学生要求很＿。|严格;严重;严肃;认真|要求严格 is strict. 严肃 describes a face or mood, 严重 a problem.
+V|我向你＿，这样的事以后不会再发生了。|保证;保护;保持;坚持|保证 is to promise. 保护 is to protect, 保持 is to keep a state.
+V|这篇文章＿了很多人的注意。|引起;造成;发生;产生|引起注意 is the set phrase. 造成 goes with bad results, like 造成污染.
+V|昨天晚上，这个路口＿了一起交通事故。|发生;产生;进行;举行|Events and accidents 发生. Feelings, ideas and problems 产生. 举行 is for planned events.
+V|只有多听多说，才能＿口语水平。|提高;增加;发展;丰富|水平 is high or low, so 提高. 增加 is for numbers and amounts.
+V|下星期学校组织学生去＿科技馆。|参观;访问;参加;拜访|参观 a place. 访问 and 拜访 are for people, 参加 is for events.
+V|这件衣服的颜色很＿你。|适合;合适;适应;符合|适合 is a verb and can take 你. 合适 is an adjective and can't take an object.
+V|这件大衣你穿正＿，不大也不小。|合适;适合;适应;符合|With nothing after it you need the adjective 合适. 适合 must have an object.
+V|刚来北方的时候，他不太＿这里的气候。|适应;合适;符合;满意|适应 is to get used to. 合适 and 满意 can't take an object.
+V|幸亏医生来得＿，他才没有生命危险。|及时;准时;按时;同时|及时 is "just in time to help". 准时 and 按时 only mean "at the set time".
+V|你的心情我完全可以＿，换了我也会生气。|理解;了解;认识;熟悉|理解 is to see why someone feels a certain way. 了解 is to have facts about something.
+V|这条裙子她一直＿穿，说要等到结婚那天。|舍不得;来不及;受不了;不得不|舍不得穿: she treasures it too much to wear it.
+V|你去超市的时候，＿帮我买瓶水吧。|顺便;随便;方便;顺利|顺便 is "while you're at it". 随便 is "as you like".
+V|除了价格，还要考虑质量、颜色等＿方面。|其他;另外;其中;其实|其他方面: other aspects. 另外 needs a number, like 另外两个方面.
+V|现在的父母都很＿孩子的教育。|重视;重要;重点;严重|You need a verb. 重要 is an adjective and can't take 孩子的教育.
+V|不好意思，能＿你帮我照张相吗？|麻烦;打扰;影响;打算|麻烦你 + verb asks for a favour. 打扰 is to disturb and can't be followed by the favour.
+V|他想都没想，就＿了对方的邀请。|拒绝;禁止;反对;批评|You 拒绝 an invitation. 禁止 is for rules, 反对 for plans and opinions.
+V|听了大家的话，他终于＿了自己的看法。|改变;变化;变成;变得|改变 can take an object. 变化 can't. 变成 and 变得 need what it turned into.
+V|他的表演＿了观众的热烈欢迎。|受到;收到;感到;拿到|受到 is for treatment, like welcome, criticism or influence. 收到 is for things you can hold, like a letter.
+V|昨天晚上突然下了一＿大雨，街上一个人也没有。|场;遍;趟;份|场 counts rain, films and matches. 遍 is once through from start to end.
+V|为了这件事，我专门跑了一＿上海。|趟;遍;场;顿|趟 counts trips there and back.
+V|弟弟打破了杯子，被妈妈批评了一＿。|顿;趟;份;片|顿 counts meals and tellings-off.
+V|你说得太快了，请从头到尾再说一＿。|遍;趟;顿;场|遍 is once through from beginning to end, and 从头到尾 is the clue.
+V|他俩从小一起长大，性格却完全＿。|相反;反对;对面;不同意|相反 is "opposite". 反对 is to oppose something.
+O|他小时候身体一直不太好;后来在医生的建议下开始学游泳;没想到最后竟然成了一名运动员|213;132;312|小时候, 后来, 最后 give the time order, and only the first part names 他.
+O|随着网上购物越来越流行;人们不用出门就能买到各种东西;不过质量有时候却让人失望;所以付款前最好先看看别人的评价|2134;1324;1243|随着 opens the topic, 不过 turns against the good side, and 所以 needs the problem before it.
+O|这种植物看起来很普通;但它对环境的要求非常高;阳光太强或者水浇得太多都不行;因此养的时候要特别小心|1324;1423;3124|它 needs 这种植物 first. The sun and water explain the high demands, then 因此 concludes.
+O|我原来以为他只是在开玩笑;谁知道第二天他真的去办了签证;一个月以后就出国留学了|213;132;321|原来以为... is answered by 谁知道..., and the visa comes before leaving.
+O|您好，您乘坐的航班由于天气原因;起飞时间推迟到了下午四点;请您先到休息室等候;我们会及时通知您登机|2134;1324;1342|由于天气原因 must be followed at once by what it caused.
+O|要想真正学好一门外语;光靠背单词是远远不够的;还得多听多说;只有这样才能说得又流利又自然|1324;1243;3124|还得 adds to what is not enough, and 这样 points back to all of it.
+O|她不但没有生气;反而笑着安慰我说;谁都有粗心的时候;下次注意就行了|2134;1324;1432|不但没有..., 反而... can't be split, and 说 must come right before her words.
+O|尽管大家都劝他放弃;他却认为只要方法没有错;即使多花几年时间;也一定能成功|2134;1324;3412|尽管...却... comes first, and 即使...也... has to stay together.
+O|那家饭馆的菜其实很一般;但是因为离公司近;上菜又快;所以中午总是坐满了人|1324;3124;1423|又 adds a second reason to 因为离公司近, and 所以 closes it.
+O|弟弟把钥匙忘在家里了;等他想起来的时候;门已经锁上了;只好坐在门口等爸爸回来|2134;1243;3214|他 needs 弟弟 first, and the locked door is why he 只好 waits.
+O|很多人一遇到压力就想吃甜的;虽然这样做能让心情暂时变好;可是压力并没有真的消失;反而会越来越胖|1324;2134;1243|这样做 points back to eating sweets, and 虽然 must come before 可是.
+O|调查的结果让我们很吃惊;接受调查的两千人中;每天睡够八小时的只有百分之三十;而且年龄越小睡得越晚|1324;2134;1243|两千人中 has to come right before the share of them, and 而且 adds the second finding.
+E|他比我非常高。;他比我高得多。;他比我还高。;他没有我高。|他比我高很多。|In a 比 sentence, 很 and 非常 can't go before the adjective. Say 高得多 or 高很多.
+E|去年我常常去了那家咖啡馆。;昨天我去了那家咖啡馆。;去年我去过那家咖啡馆。;我以前常去那家咖啡馆。|去年我常常去那家咖啡馆。|A habit with 常常 does not take 了, even in the past.
+E|昨天我见面了一个老朋友。;昨天我见到了一个老朋友。;昨天我跟一个老朋友见了面。;我跟他见过两次面。|昨天我跟一个老朋友见面了。|见面 is already verb + object, so it can't take another object.
+E|他毕业北京大学已经三年了。;他是北京大学毕业的。;他毕业于北京大学。;他大学毕业已经三年了。|他从北京大学毕业已经三年了。|毕业 can't take a school as its object. Use 从...毕业 or 毕业于.
+E|我把这本书看得懂。;我把这本书看完了。;这本书我看不懂。;我看得懂这本书。|这本书我看得懂。|把 needs a finished result. It can't go with 得 or 不 forms that mean "can" or "can't".
+E|这个问题被我很难回答。;这个问题很难回答。;这个问题把我难住了。;这个问题被他回答出来了。|这个问题对我来说很难回答。|被 needs an action done to the subject. For "for me", say 对我来说.
+E|我学习汉语了三年。;我学了三年汉语。;我学汉语学了三年。;我学汉语已经三年了。|我学习汉语三年了。|了 can't sit between the object and the length of time.
+E|他昨天没来，今天再没来。;他昨天没来，今天也没来。;他昨天来过，明天还要来。;他今天没来，明天再说吧。|他昨天没来，今天又没来。|今天 has already happened, so the repeat needs 又, not 再.
+E|他每天早上都跑步一个小时步。;他每天早上都跑一个小时步。;他每天早上都跑步。;他跑步跑了一个小时。|他每天早上都跑步跑一个小时。|跑步 splits: 跑 + time + 步. The 步 can't be said twice.
+E|我不知道他明天来吗。;我不知道他明天来不来。;我不知道他明天能不能来。;你知道他明天来吗？|我不知道他明天会不会来。|A question inside 我不知道 can't use 吗. Use the A-not-A form.
+E|他越来越说得流利汉语了。;他的汉语说得越来越好。;他的汉语一天比一天好。;他越来越喜欢说汉语了。|他的汉语说得越来越流利了。|越来越 goes right before the adjective, and the object can't follow 得.
+E|通过这次旅行，使我认识了很多朋友。;通过这次旅行，我认识了很多朋友。;这次旅行使我认识了很多朋友。;这次旅行让我交到了很多朋友。|通过这次旅行，我交到了很多朋友。|With both 通过 and 使 the sentence has no subject. Keep only one. Native speakers get this wrong too.
+E|我大约等了他半个小时左右。;我等了他大约半个小时。;我等了他半个小时左右。;我差不多等了他半个小时。|我大约等了他半个小时。|大约 and 左右 both mean "about". Use only one.
+E|为了避免不再发生这样的错误，我们要认真检查。;为了避免再发生这样的错误，我们要认真检查。;为了不再发生这样的错误，我们要认真检查。;为了减少这样的错误，我们要认真检查。|为了避免发生这样的错误，我们要认真检查。|避免 already means "keep from happening". Adding 不 turns the meaning round.
+E|不管天气很冷，他都去跑步。;不管天气多冷，他都去跑步。;天气再冷，他也去跑步。;尽管天气很冷，他还是去跑步了。|不管天气冷不冷，他都去跑步。|不管 needs an open question, like 多冷 or 冷不冷. 很冷 is a fact, so it needs 尽管.
+E|他昨天给我生气了。;他昨天跟我生气了。;他昨天生我的气了。;他昨天对我很生气。|他昨天生了我的气。|You can 生我的气, 跟我生气 or 对我生气, but not 给我生气.
+E|房间打扫得很干干净净。;房间打扫得非常干净。;房间打扫得干干净净的。;房间打扫得干净极了。|房间打扫得干干净净。|A doubled adjective is already strong, so it can't take 很.
+E|这次比赛的原因是因为下雨取消的。;这次比赛因为下雨取消了。;比赛取消的原因是下雨。;由于下雨，比赛被取消了。|这次比赛是因为下雨取消的。|原因是 and 因为 say the same thing twice, and here they are mixed into one broken sentence.
+R|张明本来打算星期五坐高铁去上海开会，可是星期四晚上接到通知，会议提前到星期五上午九点。最早的一班高铁九点半才到，他只好连夜坐火车出发。到了上海才发现，会议室里只有他一个人。原来通知发错了，会议其实推迟到了下周一。|关于张明，可以知道什么？|他白跑了一趟;他开会迟到了;他没买到火车票;他发错了通知|The notice was wrong and the meeting is next Monday, so he went for nothing: 白跑一趟.
+R|很多人认为，睡得越多越健康。可是一项调查发现，每天睡七个小时左右的人身体最好，睡九个小时以上的人，反而比只睡六个小时的人更容易觉得累。当然，这并不是说睡得少就好，因为睡眠的质量往往比时间更重要。|根据这段话，下面哪个是正确的？|睡得太多也会觉得累;睡得越少身体越好;睡六个小时的人最健康;睡眠时间比质量重要|睡九个小时以上的人更容易觉得累。 The others turn a line in the text round.
+R|这家书店的会员卡一张五十元。办卡以后，买书可以打八折，但是字典和杂志不打折。小林办了卡，当天买了两本小说，每本原价一百元，还买了一本三十元的杂志。|小林这天一共花了多少钱？|240元;190元;234元;230元|Card 50 + novels 200 × 0.8 = 160 + magazine 30 at full price = 240. 190 forgets the card.
+R|有一位年轻画家，画一幅画只用一天，卖掉它却要等一年。他去问一位老画家为什么。老画家笑着说：“你反过来试试吧。用一年的时间画一幅画，也许一天就能卖掉。”|老画家是什么意思？|画画儿要肯花时间;画儿应该卖得便宜些;卖画儿比画画儿更重要;年轻人不适合当画家|He swaps the two: spend the year on the painting and it will sell in a day.
+R|小时候，父亲从来不直接回答我的问题，总是说：“你先自己找找看。”那时候我觉得他不关心我。直到自己当了老师，我才明白，他不是没有答案，而是不想让我只得到答案。|父亲为什么不直接回答？|希望孩子学会自己思考;不知道正确的答案;工作太忙没有时间;不关心孩子的学习|不想让我只得到答案: he wanted the child to learn how to find it.
+R|由于五号楼停电，原定今天下午两点在五号楼举行的面试改到三号楼四层。已经交过材料的人请直接去四层等候，还没交材料的请先到一层填表，再上四层。面试时间比原来晚一个小时。|还没交材料的人应该怎么做？|先去三号楼一层填表;直接去三号楼四层等;两点以前到五号楼;三点去五号楼一层|还没交材料的请先到一层填表。 The building has changed to number 3.
+R|我和小周刚认识的时候，觉得他冷冷的，不爱理人，差点儿没跟他做朋友。后来有一次我生病住院，每天来看我的，不是那些平时跟我有说有笑的人，而是他。|作者现在觉得小周怎么样？|看起来冷，其实很关心人;不爱说话，很难交往;平时总是有说有笑;身体不好，经常住院|每天来看我的...是他: it was the cold-looking friend who came every day.
+R|我们调查了一百名大学生。其中六十人说自己经常在网上买东西，三十人说偶尔买，剩下的人说从来不买。在经常买的人里，有一半的人后悔过，因为他们常常买了用不着的东西。|经常网上购物而且后悔过的有多少人？|三十人;六十人;五十人;十人|Half of the 60 who shop often = 30. Not half of all 100.
+R|那些总说自己是“笨鸟”的人，其实一点儿也不笨。他们只是比别人更清楚：聪明能让你跑得快，却不能让你跑得远。|作者认为，那些说自己是“笨鸟”的人怎么样？|明白坚持努力的重要;能力比别人差很多;跑得比别人都快;不相信自己能成功|They know that being clever makes you fast but doesn't take you far, so they keep working.
+R|王阿姨的女儿问她：“妈，您觉得小赵这个人怎么样？”王阿姨想了半天，说：“他个子挺高的，衣服也挺干净。”女儿听了，难过地说：“我明白了。”|王阿姨是什么意思？|她对小赵不太满意;她觉得小赵非常好;她从来没见过小赵;她喜欢小赵的衣服|After a long pause she praises only his height and clothes. That is a polite no, and the daughter hears it.
+R|我家楼下有两家包子店。东边那家便宜，可是得排半个小时的队；西边那家贵一块钱，去了马上就能买到。我算了一下，要是按我一个小时的工资来算，排队买便宜的包子，反而是最贵的早饭。|作者是什么意思？|时间比省下的钱更值钱;东边的包子更好吃;西边的包子太贵了;他的工资实在太低了|Half an hour of pay is worth more than the one yuan saved.
+R|李老师今年四十五岁，二十二岁大学毕业后先在报社工作了五年，然后去国外读了三年书，回国后一直在大学教书。|李老师在大学教了多少年书？|十五年;二十三年;十八年;二十年|22 + 5 + 3 = 30 when he came back. 45 − 30 = 15.
+R|这种药每天吃两次，每次一片，饭后半小时吃。发烧超过三十九度的人可以每次吃两片，但一天最多不能超过三片。|一个发烧四十度的人早上吃了两片，晚上最多还能吃几片？|一片;两片;三片;不能再吃了|Two at a time is allowed, but the limit is three a day, so only one is left.
+R|以前我不理解“没有消息就是最好的消息”这句话。现在儿子在国外读书，我才慢慢明白：他要是突然半夜打电话回来，多半是遇到了麻烦；要是一个星期都没来电话，那说明他正忙着上课、交朋友。|儿子一个星期没来电话，作者会怎么想？|他过得很好;他遇到了麻烦;他生病了;他生气了|No call means he is busy with classes and friends, so all is well.
+L|A:明天的比赛你去看吗？B:去什么呀，票早就卖完了。A:我这儿正好多一张。B:真的？那我请你吃饭！|第二个人明天最可能做什么？|去看比赛;去买票;参加比赛;在家休息|There is a spare ticket after all, and the offer of a meal is a thank-you. 去什么呀 was only true at first.
+L|A:这件大衣打完折多少钱？B:原价八百，现在打七折，有会员卡再减六十。A:可惜我今天没带卡。|顾客今天买要付多少钱？|560块;500块;740块;240块|800 × 0.7 = 560. No card, so no further 60 off.
+L|A:你不是说六点就到吗？B:别提了，路上堵了四十分钟。A:幸亏电影七点才开始，还有十分钟。|现在几点？|六点五十;六点四十;七点;七点十分|The film is at 7:00 and there are ten minutes left, so 6:50. The 40 minutes is a trap.
+L|A:小刘做的那个计划，你觉得怎么样？B:怎么说呢，他倒是挺努力的。|第二个人觉得计划怎么样？|不太好;非常好;太简单了;还没看完|怎么说呢 and praising only the effort is a soft way to say the plan isn't good.
+L|A:这么晚了还在加班，你可真爱工作。B:你以为我愿意啊？经理明天一早就要。|第二个人为什么加班？|经理急着要;自己爱工作;想多赚点儿钱;白天来晚了|你以为我愿意啊 means "you think I want to?". The manager needs it early tomorrow.
+L|A:听说你要搬家了，新房子离公司近吗？B:比现在还远呢，不过孩子上学方便多了。|他为什么搬家？|孩子上学方便;离公司更近;房租更便宜;现在的房子太小|比现在还远: it is even further from work. The school is the reason.
+L|A:小王，下午的会改到三点了，你通知大家了吗？B:除了老张，我都通知了。他手机一直关机。A:那你去他办公室跟他说一声。|谁还不知道时间改了？|老张;小王;经理;大家都不知道|除了老张，我都通知了: everyone but 老张 has been told.
+L|A:这次考试你考得怎么样？B:要不是最后一道题算错了，我就是第一名了。|第二个人考得怎么样？|没得第一名;得了第一名;没通过考试;题全都做对了|要不是... means "if it weren't for...", so it did go wrong and he was not first.
+L|A:咱们坐几点的火车？B:九点那班没票了，十一点的到得太晚，只好坐七点半的了。A:那六点就得出门。|他们坐几点的火车？|七点半;九点;十一点;六点|九点 is sold out, 十一点 is too late, and 六点 is when they leave home.
+L|A:你看见我的眼镜了吗？我找了半天了。B:你头上戴的是什么？|眼镜在哪儿？|在他头上;在桌子上;在包里;不知道在哪儿|The question is a hint: the glasses are on his own head.
+L|A:你跟小陈是不是吵架了？B:谁跟他吵架了？我只是不想理他。|关于第二个人，可以知道什么？|不想跟小陈说话;跟小陈吵架了;想跟小陈道歉;不认识小陈|谁跟他吵架了？ is a denial, not a question. 不想理他 means not wanting to talk to him.
+L|A:这个菜你怎么只吃了一口？不好吃吗？B:好吃是好吃，就是太辣了。|第二个人觉得这个菜怎么样？|味道好，但是太辣;味道不好，也太辣;味道好，而且不辣;味道一般，不够辣|好吃是好吃，就是... means "it is tasty, only...".
+L|各位旅客请注意，开往广州的列车，原定十点二十分从五号站台出发，现在改为从八号站台出发，开车时间推迟二十五分钟。|列车几点从哪儿出发？|10:45，八号站台;10:20，八号站台;10:45，五号站台;10:25，八号站台|10:20 plus 25 minutes is 10:45, and the platform changed from 5 to 8.
+L|A:上个月借你的五百块钱，先还你三百，行吗？B:行，不着急。对了，昨天吃饭是你付的钱，我那份六十，你少还我六十吧。|第一个人还要还多少钱？|140块;200块;260块;440块|500 − 300 = 200, then 60 less for the meal = 140.
+L|A:你怎么把头发剪得这么短？B:夏天到了，凉快嘛。好吧，其实是理发师没听懂我的话。|头发为什么剪得这么短？|理发师没听懂他的话;夏天太热了;他喜欢短头发;短头发现在很流行|其实 marks the real reason. The summer was an excuse.
 # 5
 G|他宁可自己吃亏，＿不愿意麻烦别人。|也;就;才;所以|宁可...也不... means "would rather... than...".
 G|与其在家等消息，＿主动打电话问问。|不如;宁可;而且;何况|与其 A 不如 B means "rather than A, better B".

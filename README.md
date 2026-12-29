@@ -4,7 +4,7 @@ A Mandarin study app for the browser, covering every HSK level. No build step an
 
 - **Practice**: pinyin and tones, 3,039 characters, about 11,500 words and 165 sentences, sorted by HSK level (1 to 6, and 7 to 9 as one). Answer by choosing, typing, writing, listening or speaking.
 - **Learn**: tone shapes, stroke order, character parts, pictures and stories.
-- **Test**: pinyin with tones, speaking, and HSK-style questions for every level.
+- **Test**: pinyin with tones, speaking, and HSK-style questions for every level. HSK 4 is made to be hard: 122 questions built on mistakes people really make, sentence ordering, find-the-mistake, and a timed Nightmare test.
 
 ## Run it on your computer
 

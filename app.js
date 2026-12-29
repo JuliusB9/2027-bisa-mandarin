@@ -225,15 +225,15 @@ function renderTest() {
     : t.what === 'phrase' && t.how === 'pick' ? 'You see the Chinese and choose its meaning.' : `You see the Chinese and ${t.how === 'pick' ? 'choose its pinyin. Watch the tones.' : 'type its pinyin. Tones have to be right.'} Answers come at the end.`;
   $('#testMic').hidden = t.how !== 'speak'; $('#testInfo').textContent = best(testKey());
   seg($('#hskTabs'), HSK.map(x => [x, x]), V.hsk);
-  const n = INDEX.hsk[V.hsk], row = (k, name, info) => `<button type="button" data-section="${k}"><b>${name}</b><small>${info}</small><em>${best(`hsk${V.hsk}-${k}`)}</em></button>`;
-  $('#hskList').innerHTML = row('mini', 'Mini test', '22 questions, answers at the end') + row('K', 'Words', '20 new questions each time') + row('G', 'Grammar', `${n.G} questions`) + row('V', 'Vocabulary in context', `${n.V} questions`) + row('R', 'Reading', `${n.R} short texts`) + row('L', 'Listening', `${n.L} conversations`);
+  const n = INDEX.hsk[V.hsk], hard = V.hsk === '4', row = (k, name, info) => `<button type="button" data-section="${k}"><b>${name}</b><small>${info}</small><em>${best(hskKey(V.hsk, k))}</em></button>`;
+  $('#hskList').innerHTML = (hard ? row('boss', 'Nightmare test', '30 questions, each against the clock. Listening can be replayed once.') : '') + row('mini', 'Mini test', '22 questions, answers at the end') + row('K', 'Words', '20 new questions each time') + row('G', 'Grammar', `${n.G} questions`) + row('V', 'Vocabulary in context', `${n.V} questions`) + row('R', 'Reading', `${n.R} short texts`) + row('L', 'Listening', `${n.L} conversations`) + (n.O ? row('O', 'Sentence order', `${n.O} mixed-up sentences`) : '') + (n.E ? row('E', 'Find the mistake', `${n.E} sets, one wrong sentence in each`) : '');
 }
 $('#test').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const p = b.parentElement.id, t = V.test;
   const k = { testWhat: 'what', testHow: 'how', testLevel: 'level', testCount: 'count' }[p];
   if (k) { t[k] = k === 'count' ? +b.dataset.v : b.dataset.v; renderTest(); }
   else if (p === 'hskTabs') { V.hsk = b.dataset.v; renderTest(); }
-  else if (b.dataset.section) { const s = b.dataset.section; begin(b, [], () => startHsk(V.hsk, s, s === 'K' ? 20 : 99, s === 'mini').catch(() => { b.querySelector('small').textContent = 'Could not load. Tap to try again.'; })); }
+  else if (b.dataset.section) { const s = b.dataset.section; begin(b, [], () => startHsk(V.hsk, s, s === 'K' ? 20 : 99, s === 'mini' || s === 'boss').catch(() => { b.querySelector('small').textContent = 'Could not load. Tap to try again.'; })); }
   else if (b.id === 'testMic') openMicCheck();
   else if (b.id === 'testBtn') {
     const sets = setsOf(t.what).filter(s => s.g === t.level);

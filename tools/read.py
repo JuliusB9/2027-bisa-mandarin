@@ -56,7 +56,7 @@ def read(t,cap=True):
             flush()
             if u: units.append(u)
     flush()
-    text=re.sub(r'“ ','“',' '.join(show)); text=text if not cap else re.sub(r'(^|[.?!:] )([“]?)(\w)',lambda m:m[1]+m[2]+m[3].upper(),text)
+    text=re.sub(r'“ ','“',' '.join(show)); text=text if not cap else re.sub(r'(^|[.?!:] |[.?!]” )([“]?)(\w)',lambda m:m[1]+m[2]+m[3].upper(),text)
     return text,units,[u for c,u in say if u and u[-1].isdigit()]
 if __name__=='__main__':
     setup()
@@ -64,5 +64,6 @@ if __name__=='__main__':
         for l in open('content/'+f,encoding='utf8'):
             if l[0]=='#': continue
             a=l.rstrip('\n').split('|')
+            if a[0] in 'OE': print(a[-2 if a[0]=='E' else 1],'=',read(a[2] if a[0]=='E' else a[1].replace(';','，'))[0]); continue
             t=a[1].replace('＿',a[2 if a[0] in 'GV' else 0].split(';')[0]) if f=='hsk.txt' else a[0]
             print(re.sub('[AB]:','',t),'=',read(re.sub('[AB]:','',t))[0])

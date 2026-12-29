@@ -1,6 +1,6 @@
 # Builds ../data and ../audio. Steps: python build.py speak  (computer voice, slow)
 #                                      python build.py        (writes data and audio)
-import os,re,json,sys,subprocess,collections,unicodedata,difflib
+import os,re,json,sys,itertools,subprocess,collections,unicodedata,difflib
 import numpy as np
 import voice,read
 from words import load,num,mark,split_tone,split_syl
@@ -213,13 +213,22 @@ def build():
     # ---------- HSK questions ----------
     ix['hsk']={}
     for h,a in content('hsk.txt'):
-        lv=h[0]; k=f'hsk-{lv}'; t=a[0]
+        lv=h[0]; k=f'hsk-{lv}'; t=a[0]; g='q4x' if lv=='4' else 'q'+lv[0]
         if t in 'GV':
-            o=a[2].split(';'); full=a[1].replace('＿',o[0]); q={'t':t,'q':a[1],'o':o,'x':a[3],'py':read.read(full)[0],'a':A.text('q'+lv[0],full)}; assert len(set(o))==4 and a[1].count('＿')==1,a
+            o=a[2].split(';'); full=a[1].replace('＿',o[0]); q={'t':t,'q':a[1],'o':o,'x':a[3],'py':read.read(full)[0],'a':A.text(g,full)}; assert len(set(o))==4 and a[1].count('＿')==1,a
+        elif t=='O':
+            # clauses in the right order; then wrong orders. They are shown shuffled as A, B, C...
+            c=a[1].split(';'); n=len(c); perms=[p for p in itertools.permutations(range(n)) if all(p[i]!=i for i in range(n))]; p=perms[len(a[1])%len(perms)]
+            at={i:'ABCD'[k] for k,i in enumerate(p)}; full=''.join(x+('：' if x[-2:]=='我说' else '，') for x in c)[:-1]+'。'
+            o=[' '.join(at[int(d)-1] for d in w) for w in ['1234'[:n]]+a[2].split(';')]; assert len(set(o))==4,a
+            q={'t':t,'p':[c[i] for i in p],'q':'','zh':full,'o':o,'x':a[3],'py':read.read(full)[0],'a':A.text(g,full)}
+        elif t=='E':
+            o=a[1].split(';'); assert len(set(o))==4 and a[2] not in o,a
+            q={'t':t,'q':'','zh':a[2],'o':o,'x':a[3],'py':read.read(a[2])[0],'a':A.text(g,a[2])}
         else:
             o=a[3].split(';'); assert len(set(o))==4,a
             py='\n'.join((p[:2]+' ' if p[1:2]==':' else '')+read.read(re.sub('^[AB]:','',p))[0] for p in re.split(r'(?=[AB]:)',a[1]) if p)
-            q={'t':t,'s':a[1],'q':a[2],'o':o,'x':a[4],'py':py,'a':A.text('q'+lv[0],a[1])}
+            q={'t':t,'s':a[1],'q':a[2],'o':o,'x':a[4],'py':py,'a':A.text(g,a[1])}
         data[k].append(q); ix['hsk'].setdefault(lv,collections.Counter())[t]+=1
     # ---------- every reading of every character, for Speak ----------
     from pypinyin import pinyin,Style
@@ -231,7 +240,7 @@ def build():
     # the voice files write ü as v; the app always gets ü
     for k in data: # an explanation in Chinese ends with a Chinese full stop
         if k[:3]=='hsk':
-            for q in data[k]: q['x']=re.sub(r'(?<=[一-鿿])\.$','。',q['x'])
+            for q in data[k]: q['x']=re.sub(r'(?<=[一-鿿])\.$','。',q['x']) if not re.search('[a-z]',q['x']) else q['x']
     ue=lambda o:re.sub(r'\b([ln])v(e?[1-5])\b',r'\1ü\2',o) if isinstance(o,str) else o if isinstance(o,list) and o[:1]==['CLIP'] else [ue(x) for x in o] if isinstance(o,list) else o if isinstance(o,collections.Counter) else {k:ue(v) for k,v in o.items()} if isinstance(o,dict) else o
     return ue(data),ue(ix)
 if __name__=='__main__':
